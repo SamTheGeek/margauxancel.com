@@ -5,6 +5,10 @@
 [build.environment]
   NODE_VERSION = "24"
 
+# Branch previews (free) are public, so ask search engines to skip them.
+[context.branch-deploy]
+  command = "npm run build && npm test && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers"
+
 # Old WordPress addresses that may still be linked from elsewhere.
 [[redirects]]
   from = "/wp-content/uploads/2019/06/final-mfa-thesis-digital-version.pdf"

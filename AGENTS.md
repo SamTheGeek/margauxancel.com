@@ -72,7 +72,8 @@ Some spacers and empty `<div>`s look odd (`124px`, an empty column). They reprod
 3. Internal links start and end with `/` (`/about-me/`).
 4. Never commit secrets, original full-size photos, or anything private: treat the repository as public.
 5. Check visual changes at 1440px, 820px and 390px wide.
-6. Work on a branch and open a pull request. Netlify adds a preview link. Merging to `main` publishes the site, and each
+6. Design work goes on the `design` branch, which previews at design--margauxancel.netlify.app for free.
+   For anything else, work on a branch and open a pull request. Netlify adds a preview link. Merging to `main` publishes the site, and each
    publish uses part of the free monthly allowance, so group small edits together.
 7. `npm audit` may list problems in packages Astro uses while building. The published site is plain files and does not
    contain them. Never run `npm audit fix --force`: it downgrades Astro.
