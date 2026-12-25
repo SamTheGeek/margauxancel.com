@@ -77,9 +77,12 @@ intro line under a title, plain `p` for text, `.small` for captions and referenc
 3. Internal links start and end with `/` (`/about-me/`).
 4. Never commit secrets, original full-size photos, or anything private: treat the repository as public.
 5. Check visual changes at 1440px, 820px and 390px wide.
-6. Design work goes on the `design` branch, which previews at design--margauxancel.netlify.app for free.
-   For anything else, work on a branch and open a pull request. Netlify adds a preview link. Merging to `main` publishes the site, and each
-   publish uses part of the free monthly allowance, so group small edits together.
+6. **Work on the `design` branch.** It is the only branch with a preview: https://design--margauxancel.netlify.app updates
+   on every push. Other branches and pull requests get no build and no preview link; if your tool insists on its own
+   branch, open the pull request against `design`. Never push or merge to `main` unless the person asks to publish:
+   it puts everything on `design` live. Tell them what else is waiting there (`git log origin/main..origin/design`).
+   Every build uses monthly build minutes shared with other sites, so group small edits into one push.
+   README.md explains the hosting setup.
 7. `npm audit` may list problems in packages Astro uses while building. The published site is plain files and does not
    contain them. Never run `npm audit fix --force`: it downgrades Astro.
 

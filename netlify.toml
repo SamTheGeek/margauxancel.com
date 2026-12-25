@@ -5,7 +5,7 @@
 [build.environment]
   NODE_VERSION = "24"
 
-# Branch previews (free) are public, so ask search engines to skip them.
+# The preview of the design branch is public, so ask search engines to skip it.
 [context.branch-deploy]
   command = "npm run build && npm test && printf '/*\\n  X-Robots-Tag: noindex\\n' > dist/_headers"
 
