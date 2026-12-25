@@ -1,0 +1,22 @@
+---
+// Blog posts and the 404 page: larger site name and a simpler footer.
+import Base from './Base.astro';
+import { SITE_NAME, LINKEDIN } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+---
+
+<Base {...Astro.props}>
+  <header class="site-header">
+    <h1 class="site-title huge"><a href="/">{SITE_NAME}</a></h1>
+    <hr />
+  </header>
+  <slot />
+  <footer class="post-footer">
+    <p class="text-medium"><a href={LINKEDIN}>LinkedIn</a></p>
+  </footer>
+</Base>

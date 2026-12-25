@@ -1,0 +1,32 @@
+---
+// Renders blog posts: src/content/posts/2020/12/01/title.md -> /2020/12/01/title/
+import { getCollection, render } from 'astro:content';
+import Post from '../../../../layouts/Post.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => {
+    const [year, month, day, slug] = post.id.split('/');
+    return { params: { year, month, day, slug }, props: { post } };
+  });
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+---
+
+<Post title={post.data.title} description={post.data.description}>
+  <div class="post-header flow">
+    <h2>{post.data.title}</h2>
+    <div class="post-meta">
+      <a href={`/${post.id}/`}><time datetime={post.data.date.toISOString()}>{date}</time></a>
+      <span aria-hidden="true">———</span>
+      <span>{post.data.category}</span>
+    </div>
+  </div>
+  <main id="main" class="post-body flow">
+    <Content />
+  </main>
+  <hr class="post-end" />
+</Post>

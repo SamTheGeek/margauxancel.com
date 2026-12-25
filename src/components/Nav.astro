@@ -1,0 +1,74 @@
+---
+import { NAV } from '../site';
+---
+
+<nav class="nav" aria-label="Primary">
+  <button class="nav-open" type="button" aria-label="Open menu" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v1.5H4zM4 15h16v1.5H4z"></path></svg>
+  </button>
+  <div class="nav-panel">
+    <button class="nav-close" type="button" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.06 12 6.47-6.47-1.06-1.06L12 10.94 5.53 4.47 4.47 5.53 10.94 12l-6.47 6.47 1.06 1.06L12 13.06l6.47 6.47 1.06-1.06L13.06 12Z"></path></svg>
+    </button>
+    <ul>
+      {
+        NAV.map((item) => (
+          <li class:list={{ 'has-children': item.children }}>
+            <a href={item.href}>{item.label}</a>
+            {item.children && (
+              <>
+                <button class="nav-toggle" type="button" aria-label={`${item.label} submenu`} aria-expanded="false">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1.5 4 6 8l4.5-4" stroke-width="1.5" /></svg>
+                </button>
+                <ul>
+                  {item.children.map((child) => (
+                    <li><a href={child.href}>{child.label}</a></li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.nav')!;
+  const open = nav.querySelector<HTMLButtonElement>('.nav-open')!;
+  const close = nav.querySelector<HTMLButtonElement>('.nav-close')!;
+  const toggle = nav.querySelector<HTMLButtonElement>('.nav-toggle');
+
+  function setMenu(isOpen: boolean) {
+    nav.classList.toggle('is-open', isOpen);
+    open.setAttribute('aria-expanded', String(isOpen));
+    document.documentElement.classList.toggle('no-scroll', isOpen);
+    (isOpen ? close : open).focus();
+  }
+  function setSubmenu(isOpen: boolean) {
+    toggle?.setAttribute('aria-expanded', String(isOpen));
+  }
+
+  open.addEventListener('click', () => setMenu(true));
+  close.addEventListener('click', () => setMenu(false));
+  toggle?.addEventListener('click', () => setSubmenu(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('focusout', (event) => {
+    if (!toggle?.parentElement!.contains(event.relatedTarget as Node)) setSubmenu(false);
+  });
+  nav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setSubmenu(false);
+      if (nav.classList.contains('is-open')) setMenu(false);
+    }
+    // Keep Tab inside the full-screen menu while it is open.
+    if (event.key === 'Tab' && nav.classList.contains('is-open')) {
+      const links = [...nav.querySelectorAll<HTMLElement>('.nav-close, .nav-panel a')];
+      const edge = event.shiftKey ? links[0] : links.at(-1);
+      if (document.activeElement === edge) {
+        event.preventDefault();
+        (event.shiftKey ? links.at(-1) : links[0])?.focus();
+      }
+    }
+  });
+</script>

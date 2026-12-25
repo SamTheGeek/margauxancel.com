@@ -1,0 +1,73 @@
+---
+import Page from '../layouts/Page.astro';
+import Nav from '../components/Nav.astro';
+import Photo from '../components/Photo.astro';
+---
+
+<Page title="Indonesia" description="Borobudur Mount Bromo South Sulawesi Bali">
+  <section class="full stack section">
+    <h2 class="center">Borobudur</h2>
+    <div class="wide cols gap-40">
+      <div class="col gap-40">
+        <Photo src="indonesia/img_9689.jpg" ratio="3/4" zoom alt="Borobudur" />
+        <Photo src="indonesia/img_9853.jpg" alt="Borobudur" />
+      </div>
+      <div class="col gap-40">
+        <Photo src="indonesia/img_9766-2.jpg" ratio="3/2" zoom alt="Borobudur" />
+        <Photo src="indonesia/img_9708.jpg" zoom alt="Borobudur" />
+      </div>
+    </div>
+  </section>
+  <div class="spacer" style="--h:100px"></div>
+  <section class="full stack section">
+    <h2 class="wide">Mount Bromo</h2>
+  </section>
+  <section class="full stack section">
+    <div class="wide cols gap-30">
+      <div class="col">
+        <Photo src="indonesia/img_0018-3.jpg" ratio="3/2" zoom alt="Mount Bromo" />
+      </div>
+    </div>
+    <div class="wide cols gap-30">
+      <div class="col gap-40">
+        <Photo src="indonesia/img_0119.jpg" ratio="4/3" zoom alt="Mount Bromo" />
+      </div>
+    </div>
+  </section>
+  <Photo src="indonesia/img_0057.jpg" align="full" alt="Mount Bromo" />
+  <div class="spacer" style="--h:100px"></div>
+  <section class="full stack section">
+    <div class="wide cols gap-30">
+      <div class="col">
+        <h1 class="text-large">South Sulawesi</h1>
+        <div class="spacer" style="--h:var(--space-20)"></div>
+        <Photo src="indonesia/dsc01974.jpg" alt="South Sulawesi" />
+        <Photo src="indonesia/img_0254.jpg" ratio="1" alt="South Sulawesi" />
+      </div>
+      <div class="col gap-30">
+        <Photo src="indonesia/img_0324-1.jpg" ratio="3/4" alt="South Sulawesi" />
+        <Photo src="indonesia/img_0488.jpg" ratio="4/3" alt="South Sulawesi" />
+      </div>
+    </div>
+  </section>
+  <div class="spacer" style="--h:100px"></div>
+  <section class="full stack section flush-top flush-bottom">
+    <div class="spacer" style="--h:var(--space-20)"></div>
+    <h1 class="wide">Bali</h1>
+    <div class="spacer" style="--h:var(--space-20)"></div>
+  </section>
+  <section class="full stack gap-30 section flush-top flush-bottom">
+    <div class="wide row gap-30">
+      <Photo src="indonesia/dsc02048.jpg" ratio="4/3" zoom alt="Bali" />
+      <Photo src="indonesia/dsc02031.jpg" ratio="4/3" zoom alt="Bali" />
+    </div>
+    <div class="wide row gap-30">
+      <Photo src="indonesia/img_0707.jpg" ratio="2/3" grow={1.174} zoom alt="Bali" />
+      <Photo src="indonesia/img_0883.jpg" ratio="2/3" grow={1} zoom alt="Bali" />
+    </div>
+    <div class="wide row gap-30">
+      <div class="spacer" style="--h:100px"></div>
+    </div>
+  </section>
+  <Nav />
+</Page>

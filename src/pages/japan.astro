@@ -1,0 +1,89 @@
+---
+import Page from '../layouts/Page.astro';
+import Nav from '../components/Nav.astro';
+import Photo from '../components/Photo.astro';
+---
+
+<Page title="Japan" description="Tokyo Kyoto Hakone Osaka Naoshima">
+  <p>Tokyo</p>
+  <section class="full stack section">
+    <div class="wide cols gap-30">
+      <div class="col" style="--basis:33%">
+        <Photo src="japan/img_9021-1.jpg" ratio="1" zoom alt="Tokyo" />
+        <Photo src="japan/img_9655-2.jpg" ratio="1" zoom alt="Tokyo" />
+        <div class="spacer" style="--h:100px"></div>
+        <Photo src="japan/img_9099-1.jpg" alt="Tokyo" />
+        <div class="spacer" style="--h:100px"></div>
+        <Photo src="japan/img_9463-5.jpg" alt="Tokyo" />
+      </div>
+      <div class="col">
+        <Photo src="japan/img_9032-2.jpg" ratio="3/2" zoom alt="Tokyo" />
+        <Photo src="japan/img_8915-3.jpg" alt="Tokyo" />
+        <Photo src="japan/img_9035-2.jpg" alt="Tokyo" />
+      </div>
+    </div>
+    <h1 class="wide">Kyoto</h1>
+  </section>
+  <section class="full stack section">
+    <div class="wide cols gap-30">
+      <div class="col" style="--basis:33%">
+        <Photo src="japan/img_0348.jpg" ratio="1" zoom alt="Kyoto" />
+        <Photo src="japan/img_0601.jpg" ratio="1" zoom alt="Kyoto" />
+      </div>
+      <div class="col">
+        <Photo src="japan/img_0396.jpg" alt="Kyoto" />
+        <Photo src="japan/img_0607.jpg" alt="Kyoto" />
+      </div>
+    </div>
+    <h1 class="wide">Hakone</h1>
+  </section>
+  <section class="full stack section">
+    <div class="wide cols gap-30">
+      <div class="col" style="--basis:33%">
+        <Photo src="japan/img_0018-2.jpg" ratio="1" zoom alt="Hakone" />
+        <div class="spacer" style="--h:100px"></div>
+        <Photo src="japan/img_9795-3.jpg" width={875} align="center" alt="Hakone" />
+      </div>
+      <div class="col">
+        <Photo src="japan/img_9954-2.jpg" ratio="3/2" zoom alt="Hakone" />
+      </div>
+    </div>
+    <div class="spacer" style="--h:100px"></div>
+    <h2 class="wide">Osaka</h2>
+  </section>
+  <section class="full stack section">
+    <div class="wide cols gap-30">
+      <div class="col" style="--basis:33%">
+        <div class="spacer" style="--h:100px"></div>
+        <Photo src="japan/img_0799.jpg" alt="Osaka" />
+        <Photo src="japan/img_0828.jpg" alt="Osaka" />
+        <Photo src="japan/img_0913.jpg" ratio="3/2" width={330} zoom alt="Osaka" />
+        <div class="spacer" style="--h:124px"></div>
+      </div>
+      <div class="col">
+        <Photo src="japan/img_0877.jpg" ratio="1" zoom alt="Osaka" />
+        <Photo src="japan/img_0941.jpg" alt="Osaka" />
+      </div>
+    </div>
+    <h2 class="wide">Naoshima</h2>
+  </section>
+  <section class="full stack section">
+    <div class="wide cols gap-30">
+      <div class="col" style="--basis:33%">
+        <Photo src="japan/img_1305.jpg" alt="Naoshima" />
+        <div class="spacer" style="--h:100px"></div>
+        <Photo src="japan/img_1018.jpg" alt="Naoshima" />
+        <div class="spacer" style="--h:100px"></div>
+        <Photo src="japan/img_1034.jpg" alt="Naoshima" />
+        <div class="spacer" style="--h:100px"></div>
+      </div>
+      <div class="col">
+        <Photo src="japan/img_1151-1.jpg" ratio="3/2" zoom alt="Naoshima" />
+        <Photo src="japan/img_1013.jpg" alt="Naoshima" />
+      </div>
+    </div>
+    <div class="spacer" style="--h:124px"></div>
+  </section>
+  <Nav />
+  <div class="spacer"></div>
+</Page>

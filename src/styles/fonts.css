@@ -1,0 +1,9 @@
+/* Open Sauce Sans (body) and Rubik (headings), both open source (SIL OFL). */
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 300; font-display: fallback; src: url('../assets/fonts/open-sauce-sans-normal-300.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 300; font-style: italic; font-display: fallback; src: url('../assets/fonts/open-sauce-sans-italic-300.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 400; font-display: fallback; src: url('../assets/fonts/open-sauce-sans-normal-400.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 400; font-style: italic; font-display: fallback; src: url('../assets/fonts/open-sauce-sans-italic-400.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 700; font-display: fallback; src: url('../assets/fonts/open-sauce-sans-normal-700.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sauce Sans'; font-weight: 700; font-style: italic; font-display: fallback; src: url('../assets/fonts/open-sauce-sans-italic-700.woff2') format('woff2'); }
+@font-face { font-family: Rubik; font-weight: 400; font-display: fallback; src: url('../assets/fonts/rubik-400.woff2') format('woff2'); }
+@font-face { font-family: Rubik; font-weight: 700; font-display: fallback; src: url('../assets/fonts/rubik-700.woff2') format('woff2'); }

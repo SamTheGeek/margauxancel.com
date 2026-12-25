@@ -1,0 +1,47 @@
+---
+import Page from '../layouts/Page.astro';
+import Nav from '../components/Nav.astro';
+import Photo from '../components/Photo.astro';
+---
+
+<Page title="Travel" description="Travel Highlights & Itineraries Japan 10 days itinerary traveling through Tokyo, Hakone, Kyoto, Nara, Osaka & Naoshima. Singapore 2 days in this iconic city that redefined technology, innov…">
+  <Nav />
+  <Photo src="travel/img_0018-4.jpg" banner alt="Mount Bromo at sunrise, Indonesia" />
+  <div class="full stack" style="margin-top:0px; margin-bottom:0px; padding-top:7vw; padding-bottom:7vw">
+    <h2 class="wide" style="margin-bottom:3.5vw; font-size:clamp(20.515px, 1.282rem + ((1vw - 3.2px) * 1.836), 33px); line-height:1.2">Travel Highlights &amp; Itineraries</h2>
+    <div class="wide cols">
+      <div class="col gap-40">
+        <Photo src="travel/img_1112-edited.jpg" alt="Japan" caption="Japan" href="/japan/" />
+        <p class="text-note"><a href="/files/japan-trip-2019.pdf">10 days itinerary traveling through Tokyo, Hakone, Kyoto, Nara, Osaka &amp; Naoshima.</a></p>
+        <div class="spacer"></div>
+      </div>
+      <div class="col gap-40">
+        <Photo src="travel/img_1237-edited.jpg" alt="Singapore" caption="Singapore" href="/singapore/" />
+        <p class="text-note">2 days in this iconic city that redefined technology, innovation, and natural beauty in an urban environment.</p>
+      </div>
+      <div class="col gap-40">
+        <Photo src="travel/img_0054-edited.jpg" alt="Indonesia" caption="Indonesia" href="/indonesia/" />
+        <p class="text-note">Discovering new horizons, from Java and Sulawesi to the Gili Islands.</p>
+        <div class="spacer"></div>
+      </div>
+    </div>
+    <div class="wide cols">
+      <div class="col gap-40">
+        <Photo src="travel/img_0046-edited.jpg" alt="France" caption="France" href="/france/" />
+        <p class="text-note">Highlights from my favorite places and sights.</p>
+        <div class="spacer"></div>
+      </div>
+      <div class="col gap-40">
+        <Photo src="travel/img_6836-edited.jpg" alt="Denmark" caption="Denmark" href="/copenhagen/" />
+        <p class="text-note">A week of design and architecture.</p>
+        <div class="spacer"></div>
+      </div>
+      <div class="col gap-40">
+        <Photo src="travel/img_5903-1-edited.jpg" alt="Italy" caption="Italy" href="/italy/" />
+        <p class="text-note">Exploring Milan, Rome, and Sorrento.</p>
+        <div class="spacer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+</Page>

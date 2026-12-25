@@ -1,0 +1,67 @@
+---
+// Contact form. Netlify detects data-netlify="true" at deploy time and stores each
+// submission; no server code is involved. Keep the field names and `name` stable.
+import { EMAIL } from '../site';
+
+interface Props {
+  /** Form name shown in the Netlify dashboard. Must be unique per form. */
+  name: string;
+  button?: string;
+  /** "boxed" is the version on the Consulting page. */
+  boxed?: boolean;
+}
+const { name, button = 'Submit', boxed = false } = Astro.props;
+---
+
+<div class="contact">
+  <form class:list={['contact-form', { boxed }]} {name} method="POST" data-netlify="true" netlify-honeypot="website">
+    <input type="hidden" name="form-name" value={name} />
+    <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+    <div>
+      <label for={`${name}-name`}>Name<span>(required)</span></label>
+      <input id={`${name}-name`} name="name" type="text" autocomplete="name" required />
+    </div>
+    <div>
+      <label for={`${name}-email`}>Email<span>(required)</span></label>
+      <input id={`${name}-email`} name="email" type="email" autocomplete="email" required />
+    </div>
+    <div>
+      {!boxed && <label for={`${name}-comment`}>Comment<span>(required)</span></label>}
+      <textarea id={`${name}-comment`} name="comment" rows="20" required={!boxed} aria-label={boxed ? 'Message' : undefined}></textarea>
+    </div>
+    <button type="submit">{button}</button>
+    <p class="contact-error" role="alert" hidden>
+      Sorry, your message didn’t send. Please email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> instead.
+    </p>
+  </form>
+  <div class="contact-done" tabindex="-1" hidden>
+    <p><a href="">← Back</a></p>
+    <h4>Thank you for your response. ✨</h4>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.contact-form').forEach((form) => {
+    const done = form.parentElement!.querySelector<HTMLElement>('.contact-done')!;
+    const error = form.querySelector<HTMLElement>('.contact-error')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      error.hidden = true;
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+        const response = await fetch('/', { method: 'POST', body });
+        if (!response.ok) throw new Error(String(response.status));
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      } catch {
+        error.hidden = false;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

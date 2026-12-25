@@ -1,0 +1,54 @@
+---
+import Page from '../layouts/Page.astro';
+import Nav from '../components/Nav.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<Page title="Consulting" description="Services Fundraising I partner with nonprofit organizations of all sizes to develop and implement donor-focused fundraising strategies that promote sustainable growth and long term revenue. I offer…">
+  <Nav />
+  <div class="full stack padded">
+    <div class="wide cols">
+      <div class="col">
+        <h2>Services</h2>
+      </div>
+      <div class="col">
+        <details open class="flow text-large">
+          <summary>Fundraising</summary>
+          <p class="text-small">I partner with nonprofit organizations of all sizes to develop and implement donor-focused fundraising strategies that promote sustainable growth and long term revenue.</p>
+          <p class="text-small">I offer a tailored, hands-on, and responsive approach to solving my clients’ needs and concerns to help them leverage their potential and help their organization thrive.</p>
+          <p class="text-small">Services include prospecting individual and institutional giving; grantswriting; data management; database clean up, training, and migration; crafting collaterals for proposals, acknowledgment, and newsletter; virtual and live event management, and much more. <strong>Learn More</strong>.</p>
+        </details>
+        <hr />
+        <details class="flow text-large">
+          <summary>Collections Management</summary>
+          <p class="text-small">Whether you inherited a collection from a relative or are an artist yourself, figuring out where to start with an inventory is difficult and time-consuming. I can work with you to develop a system that fits your needs and capacity to create an inventory of your collection.</p>
+          <p class="text-small">Other services include building a website to display your collection online, coordinating appraisals and loans to art museums, and academic research to develop data on your collection. <strong>Learn More.</strong></p>
+        </details>
+        <hr />
+        <details class="flow text-large">
+          <summary>Database Management</summary>
+          <p class="text-small">Looking to switch databases? Frustrated with the state of your data? Hoping to streamline your systems and processes? I can help!</p>
+        </details>
+        <hr />
+      </div>
+    </div>
+    <div class="spacer" style="--h:100px"></div>
+    <ContactForm name="consulting" button="Contact Us" boxed />
+  </div>
+  <div class="full clients">
+    <hr />
+    <p class="center" style="font-size:clamp(17.905px, 1.119rem + ((1vw - 3.2px) * 1.485), 28px)"><em>Past Clients Include:</em></p>
+    <p>The Delamar Hotels</p>
+    <p>The Mel Someroski Estate</p>
+    <p>Garth Evans – Private Collection</p>
+    <p>The Wadsworth Atheneum Museum of Art</p>
+    <p>The College of Westchester</p>
+    <p>The Depot Theatre</p>
+    <p>The Westchester Community Foundation</p>
+    <p>The Palisades Parks Conservancy</p>
+    <p>The William Benton Museum of Art</p>
+    <p>The Ballard Institute and Museum of Puppetry</p>
+    <hr />
+  </div>
+  <div class="spacer" style="--h:calc(70px + 0.55vw)"></div>
+</Page>
