@@ -11,7 +11,7 @@ const errors = [];
 // these, so never remove one without adding a redirect in netlify.toml.
 const REQUIRED = [
   '/', '/about-me/', '/resume/', '/resume-cv/', '/consulting-services/', '/contact/', '/writing/', '/welcome-2/',
-  '/travel/', '/japan/', '/singapore/', '/indonesia/', '/france/', '/copenhagen/', '/italy/',
+  '/travel/', '/japan/', '/singapore/', '/indonesia/', '/france/', '/copenhagen/', '/italy/', '/canada/',
   '/projects/', '/projects/museum-membership-research/', '/projects/online-fundraising-for-art-museums/',
   '/collection-management/', '/edward-hopper-and-the-unconscious/',
   '/modernity-and-impressionism-in-19th-century-paris/',

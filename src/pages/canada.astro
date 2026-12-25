@@ -1,0 +1,21 @@
+---
+import Country from '../layouts/Country.astro';
+import Gallery from '../components/Gallery.astro';
+---
+
+<Country title="Canada" description="Photos from Banff and Jasper, Canada">
+  <h2>Banff &amp; Jasper</h2>
+  <Gallery
+    folder="canada"
+    place="Banff and Jasper, Canada"
+    photos={[
+      'img_8974-2.jpg',
+      'img_8681-1.jpg',
+      'img_9309-2.jpg',
+      'img_8841-3.jpg',
+      'img_9463-2.jpg',
+      'img_8826-1.jpg',
+      'img_9395-2.jpg',
+    ]}
+  />
+</Country>

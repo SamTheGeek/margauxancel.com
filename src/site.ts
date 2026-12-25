@@ -11,6 +11,7 @@ export const COUNTRIES = [
   { label: 'France', href: '/france/' },
   { label: 'Denmark', href: '/copenhagen/' },
   { label: 'Italy', href: '/italy/' },
+  { label: 'Canada', href: '/canada/' },
 ];
 
 export const NAV = [
