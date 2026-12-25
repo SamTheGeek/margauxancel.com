@@ -122,6 +122,9 @@ details > summary + p { margin-top: 0; }
 .site-title { font: 400 clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem) / 1.1 var(--font-heading); }
 .site-title a { text-decoration: none; }
 .site-footer { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.5rem var(--space-m); border-top: 1px solid var(--line); font-size: var(--text-small); }
+/* Netlify's free plan pins a "Powered by Netlify" badge to the bottom right (about 200 x 64px).
+   On narrow screens the footer links end above it. */
+@media (max-width: 699px) { .site-footer { padding-bottom: 4rem; } }
 
 /* ---------- Navigation ---------- */
 .nav { position: relative; font-size: 1.0625rem; }
