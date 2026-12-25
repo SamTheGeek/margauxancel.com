@@ -1,28 +1,33 @@
 ---
-// Standard page: big name, rule, content, LinkedIn/email footer.
+// Every page: name and menu, page title, content, LinkedIn/email footer.
 import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
 import { SITE_NAME, EMAIL, LINKEDIN } from '../site';
 
 interface Props {
+  /** Browser tab title. */
   title?: string;
   description?: string;
+  /** The page's visible title. Leave out only when the page writes its own <h1>. */
+  heading?: string;
+  /** The home page shows the name large in its content, so the header leaves it out. */
+  home?: boolean;
+  noindex?: boolean;
 }
+const { heading, home = false } = Astro.props;
 ---
 
 <Base {...Astro.props}>
   <header class="site-header">
-    <h1 class="site-title"><a href="/">{SITE_NAME}</a></h1>
-    <hr />
+    {!home && <p class="site-title"><a href="/">{SITE_NAME}</a></p>}
+    <Nav />
   </header>
-  <main id="main">
-    <div class="content stack">
-      <slot />
-    </div>
+  <main id="main" class="content">
+    {heading && <h1>{heading}</h1>}
+    <slot />
   </main>
-  <footer class="site-footer stack">
-    <div class="wide row">
-      <p><a href={LINKEDIN}>LinkedIn</a></p>
-      <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-    </div>
+  <footer class="site-footer">
+    <a href={LINKEDIN}>LinkedIn</a>
+    <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
   </footer>
 </Base>

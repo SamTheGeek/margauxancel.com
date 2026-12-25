@@ -1,7 +1,7 @@
 # margauxancel.com: instructions for AI agents
 
 Personal website of Margaux Ancel (philanthropy consultant): resume, consulting page, essays, travel photos.
-It is a faithful copy of the WordPress site it replaced. **Keep the design as it is unless asked to change it.**
+It began as a copy of a WordPress site and was then redesigned. **Keep the design as it is unless asked to change it.**
 The person asking for changes may not be a developer: explain results in plain language.
 
 ## Stack
@@ -22,7 +22,7 @@ The first build takes longer because it resizes about 100 photos; later builds r
 
 | To change | Edit |
 | --- | --- |
-| Menu, email, LinkedIn address | `src/site.ts` |
+| Menu, countries, email, LinkedIn address | `src/site.ts` |
 | A page such as Resume, Consulting, Italy | `src/pages/<name>.astro` |
 | An essay | `src/content/essays/<url>.md` |
 | A blog post | `src/content/posts/<year>/<month>/<day>/<slug>.md` |
@@ -37,31 +37,35 @@ For content collections the file path is the URL. Required front matter is defin
 
 **Edit text.** Find the wording with a search, change only that. Keep Margaux's wording and spelling; do not rewrite.
 
-**Add a photo.** Shrink it to at most 2400px on the long side and strip its metadata (travel photos can contain GPS
-locations). Save it under `src/assets/photos/<folder>/`, then:
+**Add a photo to a travel page.** Shrink it to at most 2400px on the long side and strip its metadata (travel photos
+can contain GPS locations). Save it under `src/assets/photos/<country>/` and add its file name to the `photos` list of
+the right `<Gallery>`. The gallery works out the rows, keeps photos uncropped on larger screens, and makes them zoomable.
 
-    <Photo src="italy/venice.jpg" ratio="3/4" zoom alt="Canal in Venice" />
+**Add a single photo elsewhere.** `<Photo src="italy/venice.jpg" zoom alt="Canal in Venice" />`. Props are documented in
+`src/components/Photo.astro`. The site check fails without `alt`.
 
-Props are documented in `src/components/Photo.astro`. `alt` is required in practice: the site check fails without it.
-
-**Add a travel page.** Copy `src/pages/singapore.astro`, then add the page to `NAV` in `src/site.ts` and a photo link in
-`src/pages/travel.astro`.
+**Add a travel page.** Copy `src/pages/singapore.astro` (it uses the `Country` layout, which adds the "All travel" and
+"Next" links). Add the country to `COUNTRIES` in `src/site.ts` and to `trips` in `src/pages/travel.astro`.
 
 **Add an essay.** Create the `.md` file, then link it from `src/pages/writing.astro`. Nothing lists essays automatically.
 
 **Add a blog post.** Create the `.md` file at its dated path. Nothing links to posts automatically either.
 
-## Layout classes (`src/styles/site.css`)
+## Design system (`src/styles/site.css`)
 
-- `.stack`: vertical column; children are centred at 820px. `.flow`: the same, with children filling the width.
-- `.wide` = 1000px, `.full` = edge to edge.
-- `.cols` > `.col`: columns, stacked below 782px. Set a width with `style="--basis:33%"`.
-- `.row`: photos side by side, sized by pixel width. Use `<Photo grow={1.2}>` to override the share.
-- `.gap-0`, `.gap-30`, `.gap-40`, `.gap-80`: spacing between children. Default is `--space-50`.
-- `.section`: padded band. `.flush-top` and `.flush-bottom` remove its padding.
-- `<div class="spacer" style="--h:100px"></div>`: fixed gap.
+Every page uses `src/layouts/Page.astro`, which adds the name, menu and footer. Pass `heading` for the page title: each
+page has exactly one `<h1>`.
 
-Some spacers and empty `<div>`s look odd (`124px`, an empty column). They reproduce the original layout; leave them.
+**Type scale.** Use only these sizes, never one-off font sizes: `h1` page title, `h2` section, `h3` item, `.lead` one
+intro line under a title, plain `p` for text, `.small` for captions and references.
+
+**Layout.** Content is one left-aligned column. Spacing between elements is automatic, so do not add spacer elements.
+
+- Direct children stop at a readable text width. `.wide` uses the full column, `.bleed` the full window.
+- `.flow`: gives a nested box the same automatic spacing.
+- `.entries` > `.entry`: label on the left, details on the right, first lines level (Resume, CV).
+- `.cards`: equal boxes that wrap. `.names`: a list in two columns.
+- `.button`, `.button.quiet`, and `.buttons` around a group.
 
 ## Rules
 
@@ -82,4 +86,4 @@ Some spacers and empty `<div>`s look odd (`124px`, an empty column). They reprod
 ## Known oddities, kept on purpose
 
 - `/welcome-2/` links to `/resources-for-nonprofits/`, which did not exist on the old site either.
-- The Orientalism, curatorial statement and thesis pages are `.astro`, not Markdown, because of their custom layouts.
+- The curatorial statement, Orientalism and thesis pages are `.astro`, not Markdown. That is only historical.

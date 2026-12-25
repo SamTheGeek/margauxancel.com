@@ -12,6 +12,6 @@ const { essay } = Astro.props;
 const { Content } = await render(essay);
 ---
 
-<Page title={essay.data.title} description={essay.data.description}>
+<Page title={essay.data.title} description={essay.data.description} heading={essay.data.title}>
   <Content />
 </Page>

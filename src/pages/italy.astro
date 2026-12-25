@@ -1,92 +1,61 @@
 ---
-import Page from '../layouts/Page.astro';
-import Nav from '../components/Nav.astro';
-import Photo from '../components/Photo.astro';
+import Country from '../layouts/Country.astro';
+import Gallery from '../components/Gallery.astro';
 ---
 
-<Page title="Italy" description="Milan Rome Naples Sorrento Tirano">
-  <section class="full stack section flush-top flush-bottom">
-    <div class="spacer" style="--h:var(--space-20)"></div>
-    <h2 class="wide">Milan</h2>
-    <div class="spacer" style="--h:var(--space-20)"></div>
-  </section>
-  <section class="full stack gap-30 section flush-top flush-bottom" style="padding-bottom:var(--space-30)">
-    <div class="wide row gap-30">
-      <Photo src="italy/img_6638.jpg" ratio="2/3" zoom alt="Milan" />
-      <Photo src="italy/img_6698.jpg" ratio="2/3" zoom alt="Milan" />
-    </div>
-    <Photo src="italy/img_7066-1.jpg" zoom align="wide" alt="Milan" />
-    <div class="wide row gap-30">
-      <Photo src="italy/img_7033.jpg" ratio="2/3" zoom alt="Milan" />
-      <Photo src="italy/img_6742.jpg" ratio="2/3" zoom alt="Milan" />
-    </div>
-  </section>
-  <section class="full stack section">
-    <div class="wide cols gap-30">
-      <div class="col">
-        <div class="spacer" style="--h:var(--space-20)"></div>
-        <p>Rome</p>
-        <Photo src="italy/img_5965.jpg" ratio="3/4" alt="Rome" />
-        <Photo src="italy/img_6121.jpg" alt="Rome" />
-      </div>
-      <div class="col gap-30">
-        <Photo src="italy/img_6018.jpg" ratio="3/4" alt="Rome" />
-        <Photo src="italy/img_6092.jpg" ratio="4/3" alt="Rome" />
-      </div>
-    </div>
-  </section>
-  <p>Naples</p>
-  <section class="full stack section">
-    <div class="wide stack gap-40">
-      <div class="wide cols gap-40">
-        <div class="col">
-          <Photo src="italy/img_4660.jpg" zoom alt="Naples" />
-        </div>
-        <div class="col">
-          <Photo src="italy/img_4755.jpg" zoom alt="Naples" />
-        </div>
-      </div>
-      <div class="wide cols gap-40">
-        <div class="col">
-          <Photo src="italy/img_4703.jpg" zoom alt="Naples" />
-          <div class="spacer"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <p>Sorrento</p>
-  <section class="full stack section">
-    <div class="wide stack gap-40">
-      <div class="wide cols gap-40">
-        <div class="col">
-          <Photo src="italy/img_6154.jpg" ratio="3/4" zoom alt="Sorrento" />
-        </div>
-        <div class="col">
-          <Photo src="italy/img_6221.jpg" ratio="3/4" zoom alt="Sorrento" />
-        </div>
-      </div>
-      <div class="wide cols gap-40">
-        <div class="col">
-          <Photo src="italy/img_6255.jpg" ratio="3/4" zoom alt="Sorrento" />
-          <Photo src="italy/img_6440.jpg" ratio="4/3" alt="Sorrento" />
-        </div>
-        <div class="col">
-          <Photo src="italy/img_6258.jpg" ratio="3/4" zoom alt="Sorrento" />
-        </div>
-      </div>
-    </div>
-  </section>
-  <p>Tirano</p>
-  <section class="full stack section">
-    <div class="wide cols gap-30">
-      <div class="col">
-        <div class="spacer" style="--h:var(--space-20)"></div>
-      </div>
-    </div>
-  </section>
-  <div class="photo-stack">
-    <Photo src="italy/img_6959-1.jpg" alt="Tirano" />
-    <Photo src="italy/img_6987-1.jpg" alt="Tirano" />
-  </div>
-  <Nav />
-</Page>
+<Country title="Italy" description="Milan Rome Naples Sorrento Tirano">
+  <h2>Milan</h2>
+  <Gallery
+    folder="italy"
+    place="Milan"
+    photos={[
+      'img_6638.jpg',
+      'img_6698.jpg',
+      'img_7066-1.jpg',
+      'img_7033.jpg',
+      'img_6742.jpg',
+    ]}
+  />
+  <h2>Rome</h2>
+  <Gallery
+    folder="italy"
+    place="Rome"
+    photos={[
+      'img_5965.jpg',
+      'img_6121.jpg',
+      'img_6018.jpg',
+      'img_6092.jpg',
+    ]}
+  />
+  <h2>Naples</h2>
+  <Gallery
+    folder="italy"
+    place="Naples"
+    photos={[
+      'img_4660.jpg',
+      'img_4755.jpg',
+      'img_4703.jpg',
+    ]}
+  />
+  <h2>Sorrento</h2>
+  <Gallery
+    folder="italy"
+    place="Sorrento"
+    photos={[
+      'img_6154.jpg',
+      'img_6221.jpg',
+      'img_6255.jpg',
+      'img_6440.jpg',
+      'img_6258.jpg',
+    ]}
+  />
+  <h2>Tirano</h2>
+  <Gallery
+    folder="italy"
+    place="Tirano"
+    photos={[
+      'img_6959-1.jpg',
+      'img_6987-1.jpg',
+    ]}
+  />
+</Country>

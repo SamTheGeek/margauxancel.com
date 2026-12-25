@@ -1,111 +1,91 @@
 ---
 import Page from '../layouts/Page.astro';
-import Nav from '../components/Nav.astro';
+import { LINKEDIN } from '../site';
 ---
 
-<Page title="Resume" description="Margaux Ancel Philanthropy Partner – Operations, Administration, Fundraising Nonprofit Consultant, Travel Enthusiast About Margaux holds a Master’s Degree in Arts Administration from the Univ…">
-  <Nav />
-  <div class="wide stack gap-80" style="max-width:1000px; --width:850px; --width-wide:850px; padding-top:var(--space-80); padding-right:var(--space-30); padding-bottom:var(--space-80); padding-left:var(--space-30)">
-    <div class="cols keep gap-wide">
-      <div class="col middle" style="--basis:33.33%">
-        <h2 class="text-medium muted right">Margaux Ancel</h2>
+<Page title="Resume" description="Margaux Ancel Philanthropy Partner – Operations, Administration, Fundraising Nonprofit Consultant, Travel Enthusiast About Margaux holds a Master’s Degree in Arts Administration from the Univ…" heading="Resume">
+  <p class="lead">Philanthropy Partner – Operations, Administration, Fundraising<br />Nonprofit Consultant, Travel Enthusiast</p>
+  <div class="wide entries">
+    <section class="entry">
+      <h2>About</h2>
+      <div class="flow">
+        <p>Margaux holds a Master’s Degree in Arts Administration from the University of Connecticut. She is passionate about supporting communities in needs through strategic philanthropy and creative problem-solving and strives to learn something new every day.</p>
+        <p>In her current role, she helps private and corporate foundations uncover their values, interests, and philanthropic vision. She facilitates the design of impactful giving programs, and identifying partnership opportunities.</p>
+        <p>As a consultant, she specializes in operations management, database transitions, and fundraising content development. She collaborates with each client to provide creative, efficient, and customized solutions. She previously managed the Development Department operations and special events at the Center for Architecture.</p>
+        <p>Originally from France, she studied in Montreal and Connecticut, and now lives in Brooklyn. She loves cooking, traveling, and reading.</p>
       </div>
-      <div class="col bottom" style="--basis:75%">
-        <p>Philanthropy Partner – Operations, Administration, Fundraising</p>
-        <p>Nonprofit Consultant, Travel Enthusiast</p>
-      </div>
-    </div>
-    <div class="cols keep gap-wide">
-      <div class="col" style="--basis:33.33%">
-        <h3 class="text-medium muted right">About</h3>
-      </div>
-      <div class="col" style="--basis:75%">
-        <p>Margaux holds a Master’s Degree in Arts Administration from the University of Connecticut. She is passionate about supporting communities in needs through strategic philanthropy and creative problem-solving and strives to learn something new every day. <br><br>In her current role, she helps private and corporate foundations uncover their values, interests, and philanthropic vision. She facilitates the design of impactful giving programs, and identifying partnership opportunities.</p>
-        <p>As a consultant, she specializes in operations management, database transitions, and fundraising content development. She collaborates with each client to provide creative, efficient, and customized solutions. She previously managed the Development Department operations and special events at the Center for Architecture.<br><br>Originally from France, she studied in Montreal and Connecticut, and now lives in Brooklyn. She loves cooking, traveling, and reading.</p>
-      </div>
-    </div>
-    <div class="wide cols keep gap-wide">
-      <div class="col" style="--basis:33.33%">
-        <h3 class="text-medium muted right">Experience</h3>
-      </div>
-      <div class="col" style="--basis:75%">
-        <div class="column gap-30">
-          <p><strong>Foundation Source</strong></p>
+    </section>
+    <section class="entry">
+      <h2>Experience</h2>
+      <div class="jobs">
+        <div>
+          <h3>Foundation Source</h3>
           <p><em>Private Client Advisor</em></p>
           <p>I help private foundations grow their impact through the development of thoughtful giving programs and excellent operational and compliance oversight</p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>Center for Architecture / AIA New York</strong></p>
+        <div>
+          <h3>Center for Architecture / AIA New York</h3>
           <p><em>Development Manager</em> (2021 – 2023)</p>
-          <div class="spacer" style="--h:5px"></div>
           <p><em>Grants and Foundations Relations Manager</em> (2021)</p>
-          <div class="spacer" style="--h:5px"></div>
           <p><em>Development Associate</em> (2019 – 2021)</p>
-          <div class="spacer" style="--h:5px"></div>
           <p>Managed all aspect of fundraising strategy and implementation through a combination of special events, institutional, individual, and corporate giving, annual fund, as well as stewardship programs.</p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>Margaux Ancel Consulting</strong></p>
+        <div>
+          <h3>Margaux Ancel Consulting</h3>
           <p>Provide comprehensive administrative, fundraising, database, and collections management services to nonprofits of all sizes.</p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>The Metropolitan Museum of Art</strong></p>
+        <div>
+          <h3>The Metropolitan Museum of Art</h3>
           <p><em>Major Gifts Development Intern</em></p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>The Wadsworth Atheneum Museum of Art</strong></p>
+        <div>
+          <h3>The Wadsworth Atheneum Museum of Art</h3>
           <p><em>Annual Fund Development Intern</em></p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>Connecticut Repertory Theatre</strong></p>
+        <div>
+          <h3>Connecticut Repertory Theatre</h3>
           <p><em>Assistant House Manager, Marketing Assistant</em></p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>The Ballard Institute &amp; Museum of Puppetry</strong></p>
+        <div>
+          <h3>The Ballard Institute &amp; Museum of Puppetry</h3>
           <p>Development Assistant</p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>The William Benton Museum of Art</strong></p>
+        <div>
+          <h3>The William Benton Museum of Art</h3>
           <p>Development and Administrative Assistant</p>
         </div>
-        <div class="spacer" style="--h:37px"></div>
-        <div class="column gap-30">
-          <p><strong>The Daily Campus</strong></p>
+        <div>
+          <h3>The Daily Campus</h3>
           <p>Copy and Layout Editor, Reporter</p>
         </div>
       </div>
-    </div>
-    <div class="wide cols keep gap-wide">
-      <div class="col" style="--basis:33.33%">
-        <h3 class="text-medium muted right">Education</h3>
-      </div>
-      <div class="col" style="--basis:75%">
-        <p><strong>Master of Fine Arts, 2019<br></strong>Nonprofit Administration<br>University of Connecticut</p>
-        <div class="spacer" style="--h:37px"></div>
-        <p><strong>Bachelor of Arts, 2016<em><br></em></strong>Journalism<br>University of Connecticut</p>
-        <div class="spacer" style="--h:37px"></div>
-        <p><strong>Bachelor of Arts, 2016 <br></strong>Art History, Minor in Anthropology<br>University of Connecticut</p>
-      </div>
-    </div>
-    <div class="spacer" style="--h:21px"></div>
-    <div class="wide cols keep gap-wide">
-      <div class="col" style="--basis:33.33%">
-        <h3 class="text-medium muted right">Contact</h3>
-      </div>
-      <div class="col" style="--basis:75%">
-        <p>Looking to connect professionally or share travel tips? Don’t hesitate to reach out!</p>
-        <div class="row gap-60">
-          <p><a href="https://www.linkedin.com/in/margaux-ancel/">LinkedIn</a></p>
+    </section>
+    <section class="entry">
+      <h2>Education</h2>
+      <div class="jobs">
+        <div>
+          <h3>Master of Fine Arts, 2019</h3>
+          <p>Nonprofit Administration</p>
+          <p>University of Connecticut</p>
+        </div>
+        <div>
+          <h3>Bachelor of Arts, 2016</h3>
+          <p>Journalism</p>
+          <p>University of Connecticut</p>
+        </div>
+        <div>
+          <h3>Bachelor of Arts, 2016</h3>
+          <p>Art History, Minor in Anthropology</p>
+          <p>University of Connecticut</p>
         </div>
       </div>
-    </div>
+    </section>
+    <section class="entry">
+      <h2>Contact</h2>
+      <div class="flow">
+        <p>Looking to connect professionally or share travel tips? Don’t hesitate to reach out!</p>
+        <p><a href={LINKEDIN}>LinkedIn</a></p>
+      </div>
+    </section>
   </div>
-  <div class="spacer"></div>
 </Page>

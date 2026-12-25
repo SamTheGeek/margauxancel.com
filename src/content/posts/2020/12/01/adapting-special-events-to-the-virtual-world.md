@@ -5,7 +5,7 @@ date: 2020-12-01
 category: Uncategorized
 ---
 
-<p class="text-small">by Margaux Ancel – December 2020.</p>
+<p class="lead">by Margaux Ancel – December 2020.</p>
 
 Where were you when the Covid-19 pandemic began? That day, eight months ago when offices closed, lines at the grocery store tripled, and toilet paper ran scarce? I had been looking forward to my organization’s first fundraiser of the year for weeks, putting the finishing touches on décor orders, guest lists, and name tags, before the calendar reached Friday, March 13<sup>th </sup>and everything came to a screeching halt.
 

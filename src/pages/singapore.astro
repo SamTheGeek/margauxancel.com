@@ -1,37 +1,19 @@
 ---
-import Page from '../layouts/Page.astro';
-import Nav from '../components/Nav.astro';
-import Photo from '../components/Photo.astro';
+import Country from '../layouts/Country.astro';
+import Gallery from '../components/Gallery.astro';
 ---
 
-<Page title="Singapore" description="Singapore">
-  <section class="full stack section flush-top">
-    <div class="spacer" style="--h:var(--space-20)"></div>
-    <h1 class="center">Singapore</h1>
-    <div class="spacer" style="--h:var(--space-20)"></div>
-  </section>
-  <section class="full stack section">
-    <div class="wide cols gap-30">
-      <div class="col" style="--basis:33%">
-        <Photo src="singapore/img_1116-2.jpg" ratio="16/9" width={718} zoom alt="Singapore" />
-      </div>
-      <div class="col">
-        <Photo src="singapore/img_1185-1.jpg" width={375} zoom align="right" alt="Singapore" />
-      </div>
-    </div>
-    <div class="wide cols gap-30">
-      <div class="col gap-40">
-        <Photo src="singapore/img_1238-1.jpg" ratio="4/3" zoom alt="Singapore" />
-      </div>
-      <div class="col gap-40" style="--basis:25%">
-        <Photo src="singapore/img_1305-2.jpg" ratio="1" width={277} zoom alt="Singapore" />
-        <Photo src="singapore/img_1078-1.jpg" alt="Singapore" />
-      </div>
-    </div>
-  </section>
-  <section class="full stack gap-30 section flush-top flush-bottom">
-    <Photo src="singapore/img_1237.jpg" zoom align="wide" alt="Singapore" />
-  </section>
-  <div class="spacer" style="--h:111px"></div>
-  <Nav />
-</Page>
+<Country title="Singapore" description="Singapore">
+  <Gallery
+    folder="singapore"
+    place="Singapore"
+    photos={[
+      'img_1116-2.jpg',
+      'img_1185-1.jpg',
+      'img_1238-1.jpg',
+      'img_1305-2.jpg',
+      'img_1078-1.jpg',
+      'img_1237.jpg',
+    ]}
+  />
+</Country>

@@ -1,0 +1,22 @@
+---
+// A travel page: way back to Travel at the top and bottom, plus the next country.
+import Page from './Page.astro';
+import { COUNTRIES } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const next = COUNTRIES[(COUNTRIES.findIndex((c) => c.href === Astro.url.pathname) + 1) % COUNTRIES.length];
+---
+
+<Page title={title} description={description}>
+  <p class="back"><a href="/travel/">← All travel</a></p>
+  <h1>{title}</h1>
+  <slot />
+  <nav class="wide country-nav" aria-label="Travel pages">
+    <a class="button" href="/travel/">← All travel</a>
+    <a href={next.href}>Next: {next.label} →</a>
+  </nav>
+</Page>

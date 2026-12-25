@@ -1,43 +1,28 @@
 ---
-import Page from '../layouts/Page.astro';
-import Nav from '../components/Nav.astro';
-import Photo from '../components/Photo.astro';
+import Country from '../layouts/Country.astro';
+import Gallery from '../components/Gallery.astro';
 ---
 
-<Page title="France" description="Provence">
-  <h2 class="wide">Provence</h2>
-  <section class="full stack section flush-bottom">
-    <div class="wide cols gap-30">
-      <div class="col" style="--basis:33%">
-        <Photo src="france/img_1606.jpg" ratio="1" width={428} zoom alt="Provence" />
-      </div>
-      <div class="col">
-        <Photo src="france/img_1758.jpg" ratio="3/2" width={555} zoom align="right" alt="Provence" />
-      </div>
-    </div>
-    <div class="wide cols gap-30">
-      <div class="col gap-40">
-        <Photo src="france/img_1515-1.jpg" ratio="4/3" zoom alt="Provence" />
-        <Photo src="france/img_1203.jpg" alt="Provence" />
-        <Photo src="france/img_3346d.jpg" alt="Provence" />
-        <Photo src="france/img_3480.jpg" width={637} alt="Provence" />
-      </div>
-      <div class="col gap-40" style="--basis:25%">
-        <Photo src="france/img_1481.jpg" ratio="1" zoom alt="Provence" />
-        <Photo src="france/img_1622.jpg" alt="Provence" />
-        <Photo src="france/img_1423.jpg" alt="Provence" />
-        <Photo src="france/img_3489.jpg" alt="Provence" />
-        <Photo src="france/img_3482.jpg" alt="Provence" />
-        <div class="spacer" style="--h:70px"></div>
-        <Photo src="france/img_3395.jpg" width={304} alt="Provence" />
-        <div></div>
-      </div>
-    </div>
-  </section>
-  <div class="row">
-    <Photo src="france/img_3496-1.jpg" zoom alt="Provence" />
-    <Photo src="france/img_3353x.jpg" zoom alt="Provence" />
-  </div>
-  <div class="spacer" style="--h:24px"></div>
-  <Nav />
-</Page>
+<Country title="France" description="Provence">
+  <h2>Provence</h2>
+  <Gallery
+    folder="france"
+    place="Provence"
+    photos={[
+      'img_1606.jpg',
+      'img_1758.jpg',
+      'img_1515-1.jpg',
+      'img_1203.jpg',
+      'img_3346d.jpg',
+      'img_3480.jpg',
+      'img_1481.jpg',
+      'img_1622.jpg',
+      'img_1423.jpg',
+      'img_3489.jpg',
+      'img_3482.jpg',
+      'img_3395.jpg',
+      'img_3496-1.jpg',
+      'img_3353x.jpg',
+    ]}
+  />
+</Country>

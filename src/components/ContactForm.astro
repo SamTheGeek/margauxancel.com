@@ -9,37 +9,37 @@ interface Props {
   /** Subject of the notification email. "{name}" becomes the sender's name. */
   subject: string;
   button?: string;
-  /** "boxed" is the version on the Consulting page. */
-  boxed?: boolean;
+  /** Allow the form to be sent without a message. */
+  messageOptional?: boolean;
 }
-const { name, subject, button = 'Submit', boxed = false } = Astro.props;
+const { name, subject, button = 'Send message', messageOptional = false } = Astro.props;
 ---
 
 <div class="contact">
-  <form class:list={['contact-form', { boxed }]} {name} method="POST" data-netlify="true" netlify-honeypot="website">
+  <form class="contact-form" {name} method="POST" data-netlify="true" netlify-honeypot="website">
     <input type="hidden" name="form-name" value={name} />
     <input type="hidden" name="subject" value="New message from margauxancel.com" data-subject={subject} />
     <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
-    <div>
-      <label for={`${name}-name`}>Name<span>(required)</span></label>
+    <div class="field half">
+      <label for={`${name}-name`}>Name</label>
       <input id={`${name}-name`} name="name" type="text" autocomplete="name" required />
     </div>
-    <div>
-      <label for={`${name}-email`}>Email<span>(required)</span></label>
+    <div class="field half">
+      <label for={`${name}-email`}>Email</label>
       <input id={`${name}-email`} name="email" type="email" autocomplete="email" required />
     </div>
-    <div>
-      {!boxed && <label for={`${name}-comment`}>Comment<span>(required)</span></label>}
-      <textarea id={`${name}-comment`} name="comment" rows="20" required={!boxed} aria-label={boxed ? 'Message' : undefined}></textarea>
+    <div class="field">
+      <label for={`${name}-comment`}>Message{messageOptional && <span> (optional)</span>}</label>
+      <textarea id={`${name}-comment`} name="comment" rows="6" required={!messageOptional}></textarea>
     </div>
-    <button type="submit">{button}</button>
     <p class="contact-error" role="alert" hidden>
       Sorry, your message didn’t send. Please email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> instead.
     </p>
+    <button class="button" type="submit">{button}</button>
   </form>
-  <div class="contact-done" tabindex="-1" hidden>
-    <p><a href="">← Back</a></p>
-    <h4>Thank you for your response. ✨</h4>
+  <div class="contact-done flow" tabindex="-1" hidden>
+    <h2>Thank you for your response. ✨</h2>
+    <p><a href="">Send another message</a></p>
   </div>
 </div>
 
@@ -49,9 +49,12 @@ const { name, subject, button = 'Submit', boxed = false } = Astro.props;
     const error = form.querySelector<HTMLElement>('.contact-error')!;
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
 
+    const label = button.textContent;
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       button.disabled = true;
+      button.textContent = 'Sending…';
       error.hidden = true;
       try {
         const data = new FormData(form);
@@ -69,6 +72,7 @@ const { name, subject, button = 'Submit', boxed = false } = Astro.props;
         error.hidden = false;
       } finally {
         button.disabled = false;
+        button.textContent = label;
       }
     });
   });

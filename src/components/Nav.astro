@@ -1,5 +1,7 @@
 ---
 import { NAV } from '../site';
+
+const here = (href: string) => (Astro.url.pathname === href ? ('page' as const) : undefined);
 ---
 
 <nav class="nav" aria-label="Primary">
@@ -14,7 +16,7 @@ import { NAV } from '../site';
       {
         NAV.map((item) => (
           <li class:list={{ 'has-children': item.children }}>
-            <a href={item.href}>{item.label}</a>
+            <a href={item.href} class:list={{ within: item.children?.some((child) => here(child.href)) }} aria-current={here(item.href)}>{item.label}</a>
             {item.children && (
               <>
                 <button class="nav-toggle" type="button" aria-label={`${item.label} submenu`} aria-expanded="false">
@@ -22,7 +24,7 @@ import { NAV } from '../site';
                 </button>
                 <ul>
                   {item.children.map((child) => (
-                    <li><a href={child.href}>{child.label}</a></li>
+                    <li><a href={child.href} aria-current={here(child.href)}>{child.label}</a></li>
                   ))}
                 </ul>
               </>

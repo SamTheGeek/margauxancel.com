@@ -1,19 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
-import Post from '../layouts/Post.astro';
-
-const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
+import Page from '../layouts/Page.astro';
 ---
 
-<Post title="Page not found" noindex>
-  <main id="main" class="post-list">
-    {
-      posts.map((post) => (
-        <article>
-          <h2><a href={`/${post.id}/`}>{post.data.title}</a></h2>
-          <hr />
-        </article>
-      ))
-    }
-  </main>
-</Post>
+<Page title="Page not found" heading="Page not found" noindex>
+  <p>This page doesn’t exist or has moved.</p>
+  <div class="buttons">
+    <a class="button" href="/">Go to the home page</a>
+  </div>
+</Page>

@@ -1,9 +1,29 @@
 ---
 import Page from '../layouts/Page.astro';
-import Nav from '../components/Nav.astro';
+import Photo from '../components/Photo.astro';
+
+const sections = [
+  { href: '/resume/', title: 'Resume', text: 'Philanthropy, operations, administration, and fundraising.' },
+  { href: '/consulting-services/', title: 'Consulting', text: 'Fundraising, collections management, and database management for nonprofits.' },
+  { href: '/writing/', title: 'Writing', text: 'Special projects and academic essays.' },
+  { href: '/travel/', title: 'Travel', text: 'Travel highlights and itineraries.' },
+];
 ---
 
-<Page title="Margaux Ancel" description="">
-  <Nav />
-  <div class="spacer"></div>
+<Page title="Margaux Ancel" description="Margaux Ancel: Development Professional, Nonprofit Consultant, Travel Enthusiast." home>
+  <div class="wide hero">
+    <div class="flow">
+      <h1>Margaux Ancel</h1>
+      <p class="lead">Development Professional, Nonprofit Consultant, Travel Enthusiast</p>
+      <p>Margaux currently helps private foundations grow their impact through comprehensive management and software solutions at Foundation Source.</p>
+      <div class="buttons">
+        <a class="button" href="/about-me/">About Margaux</a>
+        <a class="button quiet" href="/contact/">Get in touch</a>
+      </div>
+    </div>
+    <Photo src="travel/img_0018-4.jpg" href="/travel/" alt="Mount Bromo at sunrise, Indonesia" />
+  </div>
+  <ul class="wide cards sections">
+    {sections.map((s) => <li><h2><a href={s.href}>{s.title}</a></h2><p>{s.text}</p></li>)}
+  </ul>
 </Page>

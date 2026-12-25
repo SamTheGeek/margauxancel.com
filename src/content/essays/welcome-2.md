@@ -17,6 +17,6 @@ This website allows me to share projects I’ve worked on, accomplishments, and 
 
 2020 brought an unprecedented change to the way nonprofits interact with their community and fundraise. Now more than ever, being accessible and visible plays a significant role in an organization’s survival during the Covid-19 pandemic. If you are interested in discussing issues, ideas, and questions, please be in touch! I wrote about some of my experiences in the <a href="/resources-for-nonprofits/" target="_blank" rel="noopener">Resources</a> section of the site.
 
-<p class="center"><a href="/projects/online-fundraising-for-art-museums/">Read more here</a></p>
+<p><a href="/projects/online-fundraising-for-art-museums/">Read more here</a></p>
 
 Scroll below for an overview of my work and experiences. You will find more information for each section in the menu above.

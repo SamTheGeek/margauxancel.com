@@ -1,0 +1,54 @@
+---
+// A photo gallery: rows of uncropped photos that fill the width exactly.
+//   <Gallery folder="italy" place="Milan" photos={['img_6638.jpg', 'img_6698.jpg']} />
+// Photos keep the order given. Every photo opens full screen when clicked.
+import Photo from './Photo.astro';
+import { photoFile } from '../photos';
+
+interface Props {
+  /** Folder inside src/assets/photos/. */
+  folder: string;
+  photos: string[];
+  /** Where the photos were taken: used as the photos' alt text. */
+  place: string;
+}
+const { folder, photos, place } = Astro.props;
+
+const items = photos.map((name) => {
+  const src = `${folder}/${name}`;
+  const { width, height } = photoFile(src);
+  return { src, shape: width / height };
+});
+
+// Choose row breaks so that every row is as close as possible to the same height.
+// A row's height depends on the sum of its shapes (width / height).
+const TARGET = 2.7;
+const best: { cost: number; from: number }[] = [{ cost: 0, from: 0 }];
+for (let end = 1; end <= items.length; end++) {
+  best[end] = { cost: Infinity, from: 0 };
+  for (let from = end - 1, sum = 0; from >= 0; from--) {
+    sum += items[from].shape;
+    const tooSmall = end - from > 4 ? 1 : 0; // more than four in a row gets tiny
+    const cost = best[from].cost + Math.log(sum / TARGET) ** 2 + tooSmall;
+    if (cost < best[end].cost) best[end] = { cost, from };
+  }
+}
+const rows: (typeof items)[] = [];
+for (let end = items.length; end > 0; end = best[end].from) rows.unshift(items.slice(best[end].from, end));
+
+// On phones tall photos sit in pairs, so an odd one out is shown full width.
+const tall = items.filter((item) => item.shape < 1);
+const oddOne = tall.length % 2 ? tall.at(-1) : undefined;
+---
+
+<div class="gallery wide">
+  {
+    rows.map((row) => (
+      <div class="gallery-row">
+        {row.map((item) => (
+          <Photo src={item.src} alt={place} shape={item.shape} tall={item.shape < 1 && item !== oddOne} zoom />
+        ))}
+      </div>
+    ))
+  }
+</div>

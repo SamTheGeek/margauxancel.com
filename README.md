@@ -22,10 +22,20 @@ Agents: read [AGENTS.md](AGENTS.md).
    after the next production deploy. Add an email notification to Margaux's address for form submissions. Send a test
    message from `/contact/` and from `/consulting-services/` and confirm that both arrive.
 4. **Check the netlify.app address** on a computer and a phone.
-5. **Domain.** In Netlify, add `margauxancel.com` under *Domain management*. In WordPress.com's domain settings, replace
-   the DNS records with the ones Netlify shows. When the site loads over https at margauxancel.com, the move is done.
-   While the transfer is pending, the domain still uses WordPress.com's name servers. Those may stop answering once it
-   completes, so set up the same DNS records at the new provider and switch the name servers there straight away.
+5. **Domain.** Merge `design` into `main` first, so the live site and its forms are final. In Netlify, add
+   `margauxancel.com` under *Domain management*. Then set these records:
+
+   | Type | Host | Value |
+   | --- | --- | --- |
+   | A | `@` | `75.2.60.5` |
+   | CNAME | `www` | `margauxancel.netlify.app` |
+
+   Set them in both places, because WordPress.com stops answering for the domain when the transfer completes:
+   - **Spaceship** (the new registrar): in the Transfer Manager, choose Spaceship's name servers and enter the records
+     before the transfer completes.
+   - **WordPress.com**: in the domain's DNS records, replace the existing `@` A records and `www` CNAME.
+
+   If Netlify shows different values, use Netlify's. When the site loads over https at margauxancel.com, it is done.
 6. **Keep a backup.** Export the WordPress content and media before closing anything.
 
 ## Editing with Claude Code or Codex in the cloud

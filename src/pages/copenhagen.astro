@@ -1,43 +1,25 @@
 ---
-import Page from '../layouts/Page.astro';
-import Nav from '../components/Nav.astro';
-import Photo from '../components/Photo.astro';
+import Country from '../layouts/Country.astro';
+import Gallery from '../components/Gallery.astro';
 ---
 
-<Page title="Denmark" description="Copenhagen">
-  <section class="full stack section">
-    <h1 class="center">Copenhagen</h1>
-    <div class="spacer" style="--h:var(--space-40)"></div>
-    <div class="wide cols gap-40">
-      <div class="col gap-40">
-        <Photo src="copenhagen/img_7217-1.jpg" ratio="3/4" zoom alt="Copenhagen" />
-        <Photo src="copenhagen/img_7249-1.jpg" ratio="3/2" zoom alt="Copenhagen" />
-      </div>
-      <div class="col gap-40">
-        <Photo src="copenhagen/img_7063-1.jpg" ratio="3/2" zoom alt="Copenhagen" />
-        <Photo src="copenhagen/img_7286-1.jpg" ratio="3/4" zoom alt="Copenhagen" />
-      </div>
-    </div>
-  </section>
-  <section class="full stack section flush-top flush-bottom">
-    <div class="spacer" style="--h:var(--space-20)"></div>
-    <div class="spacer" style="--h:var(--space-20)"></div>
-  </section>
-  <section class="full stack gap-30 section flush-top flush-bottom">
-    <div class="wide row gap-30">
-      <Photo src="copenhagen/img_6955-1.jpg" ratio="4/3" grow={1.04} zoom alt="Copenhagen" />
-      <Photo src="copenhagen/img_6953-1.jpg" ratio="4/3" grow={1} zoom alt="Copenhagen" />
-    </div>
-    <Photo src="copenhagen/img_6872-1.jpg" zoom align="wide" alt="Copenhagen" />
-    <div class="wide row gap-30">
-      <Photo src="copenhagen/img_7126-1.jpg" ratio="4/3" zoom alt="Copenhagen" />
-      <Photo src="copenhagen/img_7036-1.jpg" ratio="4/3" zoom alt="Copenhagen" />
-    </div>
-    <Photo src="copenhagen/img_7108.jpg" ratio="4/3" width={649} zoom align="center" alt="Copenhagen" />
-    <div class="wide row gap-30">
-      <Photo src="copenhagen/img_7283-1.jpg" ratio="3/4" zoom alt="Copenhagen" />
-    </div>
-    <div class="spacer" style="--h:100px"></div>
-  </section>
-  <Nav />
-</Page>
+<Country title="Denmark" description="Copenhagen">
+  <h2>Copenhagen</h2>
+  <Gallery
+    folder="copenhagen"
+    place="Copenhagen"
+    photos={[
+      'img_7217-1.jpg',
+      'img_7249-1.jpg',
+      'img_7063-1.jpg',
+      'img_7286-1.jpg',
+      'img_6955-1.jpg',
+      'img_6953-1.jpg',
+      'img_6872-1.jpg',
+      'img_7126-1.jpg',
+      'img_7036-1.jpg',
+      'img_7108.jpg',
+      'img_7283-1.jpg',
+    ]}
+  />
+</Country>
