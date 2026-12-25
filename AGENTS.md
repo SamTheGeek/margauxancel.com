@@ -67,7 +67,8 @@ Some spacers and empty `<div>`s look odd (`124px`, an empty column). They reprod
 
 1. **Never remove or rename a page URL** without a redirect in `netlify.toml` and an update to `REQUIRED` in
    `scripts/check-site.mjs`. Do not weaken that script to make it pass.
-2. **Forms:** keep `data-netlify="true"`, the hidden `form-name` input, the `website` honeypot and the form names
+2. **Forms:** keep `data-netlify="true"`, the hidden `form-name` input, the hidden `subject` input (it becomes the
+   subject of Margaux's notification email), the `website` honeypot and the form names
    `contact` and `consulting`. Netlify only detects forms present in the built HTML. They do not send anything locally.
 3. Internal links start and end with `/` (`/about-me/`).
 4. Never commit secrets, original full-size photos, or anything private: treat the repository as public.

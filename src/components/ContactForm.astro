@@ -6,16 +6,19 @@ import { EMAIL } from '../site';
 interface Props {
   /** Form name shown in the Netlify dashboard. Must be unique per form. */
   name: string;
+  /** Subject of the notification email. "{name}" becomes the sender's name. */
+  subject: string;
   button?: string;
   /** "boxed" is the version on the Consulting page. */
   boxed?: boolean;
 }
-const { name, button = 'Submit', boxed = false } = Astro.props;
+const { name, subject, button = 'Submit', boxed = false } = Astro.props;
 ---
 
 <div class="contact">
   <form class:list={['contact-form', { boxed }]} {name} method="POST" data-netlify="true" netlify-honeypot="website">
     <input type="hidden" name="form-name" value={name} />
+    <input type="hidden" name="subject" value="New message from margauxancel.com" data-subject={subject} />
     <p hidden><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
     <div>
       <label for={`${name}-name`}>Name<span>(required)</span></label>
@@ -51,7 +54,12 @@ const { name, button = 'Submit', boxed = false } = Astro.props;
       button.disabled = true;
       error.hidden = true;
       try {
-        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+        const data = new FormData(form);
+        // Netlify uses the "subject" field as the email subject, so put the sender's name in it.
+        const template = form.querySelector<HTMLInputElement>('[name=subject]')!.dataset.subject!;
+        const sender = String(data.get('name')).trim().slice(0, 80);
+        if (sender) data.set('subject', template.replace('{name}', () => sender));
+        const body = new URLSearchParams(data as unknown as Record<string, string>);
         const response = await fetch('/', { method: 'POST', body });
         if (!response.ok) throw new Error(String(response.status));
         form.hidden = true;

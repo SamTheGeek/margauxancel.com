@@ -55,7 +55,7 @@ for (const file of pages) {
     forms.add(name);
     if (!/data-netlify="true"/.test(form)) errors.push(`${page}: form "${name}" is missing data-netlify`);
     if (!form.includes(`name="form-name" value="${name}"`)) errors.push(`${page}: form "${name}" is missing its form-name field`);
-    for (const field of ['name', 'email', 'comment']) {
+    for (const field of ['name', 'email', 'comment', 'subject']) {
       if (!form.includes(`name="${field}"`)) errors.push(`${page}: form "${name}" is missing the ${field} field`);
     }
   }
