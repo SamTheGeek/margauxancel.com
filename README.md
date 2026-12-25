@@ -58,14 +58,13 @@ These records are set both at WordPress.com and at Spaceship.
 
 Still to do (as of December 25, 2026; delete each line when it is done):
 
-- Add Margaux's email notification for form messages in the new Netlify project, and test both forms.
-- Move `margauxancel.com` from Margaux's old Netlify project to the one in Sam's team. Until then the live domain is
-  served by the old project.
 - When the transfer to Spaceship completes (expected around December 30), check that the domain uses Spaceship's name
   servers, `launch1.spaceship.net` and `launch2.spaceship.net`, and that its expiry date has moved on from January 24,
   2027.
 - **Only after that**, cancel WordPress.com.
-- Delete the old Netlify project once the new one serves the domain and both forms work.
+- Sam's Netlify team shows a warning that it is over its traffic limit and its projects will be paused. Find out whether
+  that is real. Until it clears, keep Margaux's old Netlify project as a fallback: if the site is paused, the domain
+  can be moved back there. After that, delete the old project.
 
 ## Editing with Claude Code or Codex in the cloud
 
